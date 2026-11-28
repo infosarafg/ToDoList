@@ -116,7 +116,7 @@
     delete(id) {
       const task = this._get(id);
       this._tasks.splice(this._tasks.indexOf(task), 1);
-      return id;
+      return task;
     }
   }
   return { TodoList, TaskNotFoundError, PRIORITIES };
