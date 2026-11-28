@@ -36,19 +36,20 @@
     
 
     /** Create a task and append it to the list. */
-    add(title, priority = 'Medium') {
-       const cleanTitle = this._clean(title);
-       const validPriority = this._checkPriority(priority);
-      const task = {
-        id: this._nextId++,
-        title: this._clean(title),
-        completed: false,
-        priority: this._checkPriority(priority),
-      };
-      this._tasks.push(task);
-      return task;
-    }
+   add(title, priority = 'Medium') {
+    const cleanTitle = this._clean(title);
+    const validPriority = this._checkPriority(priority);
 
+    const task = {
+        id: this._nextId++,
+        title: cleanTitle,
+        completed: false,
+        priority: validPriority,
+    };
+
+    this._tasks.push(task);
+    return task;
+}
     /** Return tasks whose title contains the keyword (case-insensitive). */
     search(keyword) {
       const k = keyword.trim().toLowerCase();
