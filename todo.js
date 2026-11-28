@@ -78,7 +78,7 @@ search(keyword) {
     complete(id) {
       const task = this._get(id);
       task.completed = true;
-      return task;
+      return id;
     }
 
     /** Mark a completed task as not completed again. */
